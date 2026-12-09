@@ -129,17 +129,35 @@ CHILDREN = {
  "portes-entree": ["porte-blindee"],
 }
 PARENT_LABEL = {u: t for u, t, *_ in SERVICES}
-DD = [("Fenêtres", "/fenetres.html", [("/fenetres-pvc.html", "Fenêtres PVC"), ("/fenetres-alu.html", "Fenêtres alu"), ("/fenetres-bois.html", "Fenêtres bois"), ("/baies-vitrees.html", "Baies vitrées"), ("/pose-fenetres.html", "Pose de fenêtres"), ("/verriere.html", "Verrières")]),
-      ("Portes", "/portes-entree.html", [("/portes-entree.html", "Portes d'entrée"), ("/porte-blindee.html", "Portes blindées"), ("/porte-garage.html", "Portes de garage")]),
-      ("Volets", "/volets.html", [("/volets-roulants.html", "Volets roulants"), ("/volets-battants.html", "Volets battants"), ("/reparation-volets-roulants.html", "Dépannage volets")]),
-      ("Portails", "/portails.html", [("/portail.html", "Portails"), ("/portail-alu.html", "Portail alu"), ("/cloture.html", "Clôtures"), ("/garde-corps.html", "Garde-corps")])]
+MENU = [
+ ("Fenêtres", "/fenetres.html", "fenetre", "Fenêtres sur mesure", "PVC, alu ou bois : le bon matériau pour votre maison.",
+  [("/fenetres-pvc.html", "Fenêtres PVC", "Isolation et budget maîtrisé"), ("/fenetres-alu.html", "Fenêtres alu", "Profils fins, grandes vitres"), ("/fenetres-bois.html", "Fenêtres bois", "Chaleur et caractère"), ("/baies-vitrees.html", "Baies vitrées", "Coulissants et portes-fenêtres"), ("/pose-fenetres.html", "Pose de fenêtres", "Du relevé aux finitions"), ("/verriere.html", "Verrières", "Cloisons vitrées lumineuses")]),
+ ("Portes", "/portes-entree.html", "porte", "Portes d'entrée et de garage", "Style, isolation et sécurité pour votre entrée.",
+  [("/portes-entree.html", "Portes d'entrée", "Le style de votre façade"), ("/porte-blindee.html", "Portes blindées", "Sécurité renforcée"), ("/porte-garage.html", "Portes de garage", "Pour votre garage")]),
+ ("Volets", "/volets.html", "volets2", "Volets battants et roulants", "Confort, sécurité et dépannage de vos volets.",
+  [("/volets-roulants.html", "Volets roulants", "Confort et sécurité"), ("/volets-battants.html", "Volets battants", "Le charme traditionnel"), ("/reparation-volets-roulants.html", "Dépannage volets", "Volet bloqué, sangle, moteur")]),
+ ("Portails", "/portails.html", "portail", "Portails et clôtures", "Battants ou coulissants, assortis à votre façade.",
+  [("/portail.html", "Portails", "Battants ou coulissants"), ("/portail-alu.html", "Portail alu", "Sans entretien"), ("/cloture.html", "Clôtures", "Portillons assortis"), ("/garde-corps.html", "Garde-corps", "Sécurité et style")]),
+]
+CHEV = '<svg class="chv" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 
 def nav(active=""):
     out = ""
-    for t, u, subs in DD:
-        out += f'<div class="dd"><a href="{u}">{t}</a><div class="dd-m">' + "".join(f'<a href="{x}">{y}</a>' for x, y in subs) + "</div></div>"
-    out += '<a href="/pergolas.html">Pergolas</a><a href="/reparation-volets-roulants.html">Dépannage</a><a href="/#realisations">Réalisations</a><a href="/a-propos.html">À propos</a>'
+    for t, u, im, ft, fd, subs in MENU:
+        links = "".join(f'<a class="ml" href="{x}"><b>{y}</b><span>{z}</span></a>' for x, y, z in subs)
+        out += (f'<div class="dd"><a href="{u}">{t}{CHEV}</a><div class="mega"><div class="wrap mg"><div class="mg-l">{links}</div>'
+                f'<a class="mf" href="{u}"><img loading="lazy" src="{IMG[im]}" alt=""><span><b>{ft}</b><em>{fd}</em><i class="btn btn-sm">Découvrir</i></span></a></div></div></div>')
+    out += '<a href="/pergolas.html">Pergolas</a><a class="dep" href="/reparation-volets-roulants.html"><i></i>Dépannage</a><a href="/#realisations">Réalisations</a><a href="/a-propos.html">À propos</a>'
+    out += f'<a class="nav-m btn" href="/contact.html#devis">Demander un devis</a><a class="nav-m tel" href="tel:{TELH}">Appeler le {TEL}</a>'
     return out
+
+PHONE_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+
+def header():
+    return (f'<header class="hd"><div class="wrap hd-in"><a class="brand" href="/"><img src="{IMG["logo"]}" alt="Logo {NAME}, l\'Expert Fenêtre" width="140" height="85"></a>'
+            f'<nav id="nav" class="nav" aria-label="Navigation principale">{nav()}</nav>'
+            f'<div class="hd-r"><a class="hd-tel" href="tel:{TELH}" data-ev="tel"><span class="ic">{PHONE_SVG}</span><span><small>Appelez-nous</small><b>{TEL}</b></span></a><a class="btn btn-sm" href="/contact.html#devis" data-ev="devis">Demander un devis</a></div>'
+            f'<button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById(\'nav\');var o=n.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)"><span></span><span></span><span></span></button></div></header>')
 
 def cta_band(h="Un projet de menuiserie à Rouen ?"):
     return (f'<section class="band"><div class="wrap"><div><h2>{e(h)}</h2><p>Devis gratuit sous 48 h. Visite, conseils et pose par nos menuisiers.</p></div>'

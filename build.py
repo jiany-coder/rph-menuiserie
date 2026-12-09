@@ -15,7 +15,7 @@ IMG = {
     "garage": CDN + "balise-image-lef-portes-garage-enroulables-556w.jpg",
     "portail": CDN + "apjs-ricateau-portail-alu-gypass-moteur-somfy-556w.jpg",
     "store": CDN + "balise-image-lef-villeneuve-loubet-store-banne.jpg-835w.JPG",
-    "logo": "/assets/logo-clair.png",
+    "logo": CDN + "t%C3%A9l%C3%A9chargement-238w.png",
     "pergola": CDN + "AdobeStock_118001684-835w.jpeg",
     "vehicule": CDN + "vehicule-expert-fenetre-3x-842x708-492h.png",
     "equipe": CDN + "20230317_095330-960h.jpg",
@@ -159,14 +159,14 @@ def faq_block(faqs):
 def footer():
     zl = "".join(f'<a href="/{slug2(c)}.html">Menuisier à {e(c)}</a>' for c in ["Bois-Guillaume", "Mont-Saint-Aignan", "Le Mesnil-Esnard", "Bonsecours", "Sotteville-lès-Rouen", "Le Grand-Quevilly", "Elbeuf", "Louviers", "Val-de-Reuil", "Les Andelys"]) + '<a href="/zones.html">Toutes nos zones</a>'
     sl = "".join(f'<a href="/{u}.html">{e(t)}</a>' for u, t, *_ in SERVICES) + '<a href="/reparation-volets-roulants.html">Dépannage volets</a>'
-    return f'''<footer class="ft"><div class="wrap grid4"><div><img src="/assets/logo.png" alt="{NAME}, l'Expert Fenêtre" width="151" height="92" loading="lazy"><p>{e(ADDR)}</p><p><a href="tel:{TELH}" data-ev="tel">{TEL}</a></p><p>Lun-Jeu 8h-12h / 14h-18h<br>Ven 8h-12h / 14h-17h<br>Sam-Dim fermé</p></div>
+    return f'''<footer class="ft"><div class="wrap grid4"><div><span class="logo-chip"><img src="{IMG['logo']}" alt="{NAME}, l'Expert Fenêtre" width="140" height="85" loading="lazy"></span><p>{e(ADDR)}</p><p><a href="tel:{TELH}" data-ev="tel">{TEL}</a></p><p>Lun-Jeu 8h-12h / 14h-18h<br>Ven 8h-12h / 14h-17h<br>Sam-Dim fermé</p></div>
 <div><strong>Nos menuiseries</strong>{sl}</div><div><strong>Zone d'intervention</strong>{zl}</div><div><strong>L'entreprise</strong><a href="/a-propos.html">À propos</a><a href="/contact.html">Contact</a><a href="/avis.html">Avis clients</a><a href="/actualite.html">Conseils</a><a href="/mentions-legales.html">Mentions légales</a></div></div>
 <div class="wrap copy">© {datetime.date.today().year} {NAME} · Membre du réseau L'Expert Fenêtre · Maquette de refonte Next Business</div></footer>
 <div class="sticky"><a class="s-call" href="tel:{TELH}" data-ev="tel">Appeler</a><a class="s-dev" href="/contact.html#devis" data-ev="devis">Devis gratuit</a></div>
 <script src="/assets/app.js" defer></script></body></html>'''
 
 LB = {"@context": "https://schema.org", "@type": ["HomeAndConstructionBusiness", "LocalBusiness"], "@id": BASE + "/#entreprise",
-      "name": NAME, "url": BASE, "telephone": "+33 2 35 52 01 00", "image": BASE + IMG["hero"], "logo": BASE + IMG["logo"],
+      "name": NAME, "url": BASE, "telephone": "+33 2 35 52 01 00", "image": BASE + IMG["hero"], "logo": IMG["logo"],
       "description": DESC1, "foundingDate": "1996",
       "address": {"@type": "PostalAddress", "streetAddress": "177 route de Paris", "addressLocality": "Amfreville-la-Mi-Voie", "postalCode": "76920", "addressRegion": "Seine-Maritime", "addressCountry": "FR"},
       "geo": {"@type": "GeoCoordinates", "latitude": 49.422258, "longitude": 1.115094},
@@ -214,7 +214,7 @@ exec(open(os.path.join(HERE, "extra.py"), encoding="utf-8").read())
 t = "Menuisier à Rouen : fenêtres, volets, portes | Renov'Pro"
 RATING = f'<a class="rate" href="{GMAPS}" target="_blank" rel="noopener"><span class="stars">★★★★★</span> 4,2/5 sur 49 avis Google</a>'
 body = head(t, "Menuisier à Rouen depuis 30 ans : fenêtres, volets, portes, portails sur mesure, pose par nos poseurs. Devis gratuit sous 48 h.", "/", ld(LB, faq_ld(HOME_FAQ))) + header()
-body += f'''<section class="hero"><div class="hero-img" style="background-image:url({IMG['hero']})" role="img" aria-label="Showroom Renov'Pro Habitat, l'Expert Fenêtre, à Amfreville-la-Mi-Voie"></div><div class="wrap hero-in"><div class="hero-tx">
+body += f'''<section class="hero"><div class="hero-img" style="background-image:url({IMG['hero']})" role="img" aria-label="Showroom Renov'Pro Habitat, l'Expert Fenêtre, à Amfreville-la-Mi-Voie"></div><div class="hero-chip c1"><b>4,2/5</b> 49 avis Google</div><div class="hero-chip c2"><b>Qualibat RGE</b> depuis 30 ans</div><div class="wrap hero-in"><div class="hero-tx">
 <h1>Des menuiseries sur mesure. <em>Une pose qui fait la différence.</em></h1><p class="lead">Fenêtres, portes et fermetures autour de Rouen. Un accompagnement personnalisé de votre projet jusqu'à la pose.</p>
 <p class="cta-row"><a class="btn" href="/contact.html#devis" data-ev="devis">Demander un devis gratuit</a> <a class="btn btn-o" href="#realisations">Découvrir nos réalisations</a> <a class="btn btn-o call-big" href="tel:{TELH}" data-ev="tel">Appeler le {TEL}</a></p>{RATING}
 <div class="hero-form">{quick_form()}</div></div></div></section>'''
