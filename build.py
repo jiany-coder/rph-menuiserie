@@ -158,7 +158,7 @@ def faq_block(faqs):
 
 def footer():
     zl = "".join(f'<a href="/{slug2(c)}.html">Menuisier à {e(c)}</a>' for c in ["Bois-Guillaume", "Mont-Saint-Aignan", "Le Mesnil-Esnard", "Bonsecours", "Sotteville-lès-Rouen", "Le Grand-Quevilly", "Elbeuf", "Louviers", "Val-de-Reuil", "Les Andelys"]) + '<a href="/zones.html">Toutes nos zones</a>'
-    sl = "".join(f'<a href="/{u}.html">{e(t)}</a>' for u, t, *_ in SERVICES)
+    sl = "".join(f'<a href="/{u}.html">{e(t)}</a>' for u, t, *_ in SERVICES) + '<a href="/reparation-volets-roulants.html">Dépannage volets</a>'
     return f'''<footer class="ft"><div class="wrap grid4"><div><img src="/assets/logo.png" alt="{NAME}, l'Expert Fenêtre" width="151" height="92" loading="lazy"><p>{e(ADDR)}</p><p><a href="tel:{TELH}" data-ev="tel">{TEL}</a></p><p>Lun-Jeu 8h-12h / 14h-18h<br>Ven 8h-12h / 14h-17h<br>Sam-Dim fermé</p></div>
 <div><strong>Nos menuiseries</strong>{sl}</div><div><strong>Zone d'intervention</strong>{zl}</div><div><strong>L'entreprise</strong><a href="/a-propos.html">À propos</a><a href="/contact.html">Contact</a><a href="/avis.html">Avis clients</a><a href="/actualite.html">Conseils</a><a href="/mentions-legales.html">Mentions légales</a></div></div>
 <div class="wrap copy">© {datetime.date.today().year} {NAME} · Membre du réseau L'Expert Fenêtre · Maquette de refonte Next Business</div></footer>
@@ -209,6 +209,7 @@ HOME_FAQ = [("Où se trouve Renov'Pro Habitat ?", f"{ADDR}, près de Rouen. Nous
             ("Dépannez-vous les volets roulants ?", f"Oui, nous dépannons les volets. Appelez le {TEL}.")]
 
 exec(open(os.path.join(HERE, "local.py"), encoding="utf-8").read())
+exec(open(os.path.join(HERE, "extra.py"), encoding="utf-8").read())
 # ---------- Accueil
 t = "Menuisier à Rouen : fenêtres, volets, portes | Renov'Pro"
 RATING = f'<a class="rate" href="{GMAPS}" target="_blank" rel="noopener"><span class="stars">★★★★★</span> 4,2/5 sur 49 avis Google</a>'
@@ -220,7 +221,7 @@ body += f'''<section class="hero"><div class="hero-img" style="background-image:
 body += trust_bar()
 CARDS7 = [("fenetres", "Fenêtres en bois, alu ou PVC", "fenetre"), ("volets", "Volets battants ou roulants", "volets"), ("portes-entree", "Portes d'entrée", "porte"), ("porte-garage", "Portes de garage", "garage"), ("portails", "Portails, clôtures et portillons", "portail"), ("stores", "Stores et moustiquaires", "store"), ("pergolas", "Pergolas et carports", "pergola")]
 body += '<section id="services" class="sec"><div class="wrap"><span class="kick">Nos prestations</span><h2>Notre expertise en menuiseries et fermetures extérieures</h2><div class="cards">' + "".join(f'<a class="card" href="/{u}.html"><img loading="lazy" src="{IMG[im]}" alt="{e(t_)} à Rouen" width="560" height="373"><div class="card-t"><h3>{e(t_)}</h3><span class="arrow">Découvrir</span></div></a>' for u, t_, im in CARDS7) + '</div></div></section>'
-body += f'''<section class="sec alt"><div class="wrap two"><div><h2>Nos atouts</h2><p>Des menuiseries intérieures et extérieures avec un excellent rapport qualité/prix.</p>
+body += f'''<section class="sec dark"><div class="wrap two"><div><span class="kick">Pourquoi nous</span><h2>Nos atouts</h2><p>Des menuiseries intérieures et extérieures avec un excellent rapport qualité/prix.</p>
 <div class="atouts"><div><b>Depuis 30 ans</b></div><div><b>Réactivité</b></div><div><b>Matériaux français</b></div><div><b>Qualité supérieure</b></div></div><p><strong>Devis sous 48 h et service après-vente réactif.</strong></p></div><img loading="lazy" src="{IMG['equipe']}" alt="Équipe Renov'Pro Habitat" width="840" height="560"></div></section>'''
 body += f'''<section class="sec"><div class="wrap"><h2>Notre entreprise de menuiserie certifiée pour fenêtres, volets et portes d'entrée</h2><p>{e(DESC1)} Membre du réseau L'Expert Fenêtre et certifiée Qualibat RGE, l'entreprise compte 6 menuisiers présents du premier rendez-vous jusqu'aux finitions.</p>
 <div class="partners">{"".join(f'<img loading="lazy" src="{CDN}{p_}" alt="Logo partenaire fabricant" height="48">' for p_ in PARTENAIRES)}</div></div></section>'''
@@ -230,7 +231,7 @@ body += f'''<section class="sec alt"><div class="wrap two"><a href="https://www.
 body += f'''<section class="sec"><div class="wrap two"><img loading="lazy" src="{IMG['volets2']}" alt="Volets battants et roulants à Rouen" width="840" height="560"><div><h2>Nos volets battants et roulants</h2><p>Confort, sécurité et esthétique : volets battants ou roulants, neufs ou en remplacement, à Rouen, Bois-Guillaume, Mont-Saint-Aignan et Le Mesnil-Esnard. Nous dépannons aussi vos volets.</p><p><a class="btn" href="/volets.html">Changez vos volets</a></p></div></div></section>'''
 body += '<section class="sec"><div class="wrap"><h2>Zone d\'intervention autour de Rouen</h2><div class="chips">' + "".join(f'<a href="/{CS[c]}.html">Menuisier à {e(c)}</a>' for c in COMMUNES) + '<span>Rouen</span></div></div></section>'
 body += f'<section id="contact" class="sec alt"><div class="wrap two"><div><h2>Un projet de menuiserie à Rouen ?</h2><p>Remplissez le formulaire, nous vous rappelons sous 48 h avec un devis gratuit. Pour une urgence ou un dépannage de volet, appelez directement.</p><p><a class="btn call-big" href="tel:{TELH}">Appeler le {TEL}</a></p><p>{e(ADDR)}<br>Lun-Jeu 8h-12h / 14h-18h, Ven 8h-12h / 14h-17h</p></div>{contact_form()}</div></section>'
-body += faq_block(HOME_FAQ) + reviews_block() + footer()
+body += depannage_band() + faq_block(HOME_FAQ) + reviews_block() + cta_band('Parlons de votre projet') + footer()
 write("/index.html", body)
 
 # ---------- Services
@@ -241,10 +242,11 @@ for u, tt, title, im, d, q, ans, opts, faqs in SERVICES:
     b += f'<section class="sec"><div class="wrap two"><div><h2>{e(q)}</h2><p><strong>{e(ans)}</strong></p>'
     b += '<table class="tb"><tr><th>Option</th><th>À retenir</th></tr>' + "".join(f"<tr><td>{e(a)}</td><td>{e(c)}</td></tr>" for a, c in opts) + "</table></div>"
     b += f'<img loading="lazy" src="{IMG[im]}" alt="{e(tt)} posé(e) par Renov\'Pro Habitat près de Rouen" width="840" height="560"></div></section>'
-    b += trust_bar() + steps_block()
+    b += trust_bar() + sub_block(u) + steps_block() + (depannage_band() if u == 'volets' else '')
     b += f'<section class="sec"><div class="wrap"><h2>{e(tt)} : où intervenons-nous ?</h2><div class="chips">' + "".join((f'<a href="/{u}-{slug2(c)}.html">{e(c)}</a>' if u in S else f'<a href="/{slug2(c)}.html">{e(c)}</a>') for c in C) + "</div></div></section>"
-    b += faq_block(faqs) + reviews_block() + footer()
+    b += cta_band() + faq_block(faqs) + reviews_block() + footer()
     write(path, b)
+render_subpages()
 
 # ---------- Communes
 COM_FAQ = lambda c: [(f"Intervenez-vous à {c} ?", f"Oui. Notre atelier est à Amfreville-la-Mi-Voie et nous intervenons à {c} et dans un rayon d'environ 20 km autour de Rouen."),
@@ -268,7 +270,7 @@ css = open(os.path.join(HERE, "styles.css"), encoding="utf-8").read()
 write("/assets/styles.css", css)
 shutil.copy(os.path.join(HERE,"assets","showroom.jpg"),OUT+"/assets/showroom.jpg"); shutil.copy(os.path.join(HERE,"assets","logo.png"),OUT+"/assets/logo.png"); shutil.copy(os.path.join(HERE,"assets","logo-clair.png"),OUT+"/assets/logo-clair.png")
 write("/assets/app.js", open(os.path.join(HERE, "app.js"), encoding="utf-8").read())
-urls = ["/"] + [f"/{u}.html" for u, *_ in SERVICES] + ["/contact.html", "/a-propos.html", "/avis.html", "/zones.html", "/actualite.html"] + LOCAL_URLS
+urls = ["/"] + [f"/{u}.html" for u, *_ in SERVICES] + [f"/{p['slug']}.html" for p in SUB] + ["/contact.html", "/a-propos.html", "/avis.html", "/zones.html", "/actualite.html"] + LOCAL_URLS
 today = datetime.date.today().isoformat()
 write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
 write("/robots.txt", ("User-agent: *\nDisallow: /\n" if os.environ.get("NOINDEX") else "User-agent: *\nAllow: /\n") + f"\nSitemap: {BASE}/sitemap.xml\n")
