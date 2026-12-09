@@ -145,7 +145,8 @@ def nav(active=""):
     out = ""
     for t, u, im, ft, fd, subs in MENU:
         links = "".join(f'<a class="ml" href="{x}"><b>{y}</b><span>{z}</span></a>' for x, y, z in subs)
-        out += (f'<div class="dd"><a href="{u}">{t}{CHEV}</a><div class="mega"><div class="wrap mg"><div class="mg-l">{links}</div>'
+        links = f'<a class="ml all" href="{u}"><b>Voir tout : {t}</b></a>' + links
+        out += (f'<div class="dd"><a href="{u}" style="--im:url({IMG[im]})">{t}{CHEV}</a><div class="mega"><div class="wrap mg"><div class="mg-l">{links}</div>'
                 f'<a class="mf" href="{u}"><img loading="lazy" src="{IMG[im]}" alt=""><span><b>{ft}</b><em>{fd}</em><i class="btn btn-sm">Découvrir</i></span></a></div></div></div>')
     out += '<a href="/pergolas.html">Pergolas</a><a class="dep" href="/reparation-volets-roulants.html"><i></i>Dépannage</a><a href="/#realisations">Réalisations</a><a href="/a-propos.html">À propos</a>'
     out += f'<a class="nav-m btn" href="/contact.html#devis">Demander un devis</a><a class="nav-m tel" href="tel:{TELH}">Appeler le {TEL}</a>'
